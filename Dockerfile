@@ -16,7 +16,7 @@ WORKDIR /rails
 
 # Install base packages
 RUN apt-get update -qq && \
-    apt-get install --no-install-recommends -y postgresql-17
+    apt-get install --no-install-recommends -y postgresql-17 curl
 RUN apt-get install --no-install-recommends -y build-essential git libyaml-dev pkg-config
 RUN apt-get install --no-install-recommends -y inetutils-ping
 RUN rm -rf /var/lib/apt/lists /var/cache/apt/archives

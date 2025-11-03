@@ -3,10 +3,14 @@ services:
     build:
       dockerfile: Dockerfile
     depends_on:
-      - postgres
+      postgres:
+        condition: service_healthy
     environment:
       RAILS_MASTER_KEY: af0346df39fb8a48df9ea4f2dc781797
       BUNDLE_IGNORE_FUNDING_REQUESTS: "true"
+    healthcheck:
+      test: ["CMD", "curl", "--fail-early", "http://localhost:3000/up", "||", "exit", "1"]
+      interval: 1s
     networks:
       default:
         aliases: [app.local]
@@ -24,6 +28,7 @@ services:
       BACKUP_FILE: none
     healthcheck:
       test: ["CMD", "pg_isready"]
+      interval: 1s
     ports: ["5432:5432"]
     #volumes:
     #  - "postgres:/data"
