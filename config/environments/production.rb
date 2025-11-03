@@ -50,8 +50,8 @@ Rails.application.configure do
   # the I18n.default_locale when a translation cannot be found).
   config.i18n.fallbacks = true
 
-  # Do not dump schema after migrations.
-  config.active_record.dump_schema_after_migration = false
+  # Dump schema from prod to aid in test reproduction.
+  config.active_record.dump_schema_after_migration = true
 
   # Only use :id for inspections in production.
   config.active_record.attributes_for_inspect = [ :id ]

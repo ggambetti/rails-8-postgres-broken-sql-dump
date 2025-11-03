@@ -18,11 +18,17 @@ default: &default
   # For details on connection pooling, see Rails configuration guide
   # https://guides.rubyonrails.org/configuring.html#database-pooling
   max_connections: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  # Setup default database options...
+  database: db
+  username: test
+  password: test
+  # See docker compose file for host information.
+  host: <%= ENV["PGHOST"] || "postgres.repro" %>
 
 
 development:
   <<: *default
-  database: repro_the_second_development
+  schema_search_path: development
 
   # The specified database role being used to connect to PostgreSQL.
   # To create additional roles in PostgreSQL see `$ createuser --help`.
@@ -56,7 +62,7 @@ development:
 # Do not set this db to the same as development or production.
 test:
   <<: *default
-  database: repro_the_second_test
+  database: test
 
 # As with config/credentials.yml, you never want to store sensitive information,
 # like your database password, in your source code. If your source code is
@@ -80,6 +86,4 @@ test:
 #
 production:
   <<: *default
-  database: repro_the_second_production
-  username: repro_the_second
-  password: <%= ENV["REPRO_THE_SECOND_DATABASE_PASSWORD"] %>
+  schema_search_path: production
