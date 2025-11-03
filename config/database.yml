@@ -23,7 +23,7 @@ default: &default
   username: test
   password: test
   # See docker compose file for host information.
-  host: <%= ENV["PGHOST"] || "postgres.repro" %>
+  host: <%= ENV["PGHOST"] || "postgres.local" %>
 
 
 development:
