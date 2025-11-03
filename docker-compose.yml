@@ -1,0 +1,36 @@
+services:
+  application:
+    build:
+      dockerfile: Dockerfile
+    depends_on:
+      - postgres
+    environment:
+      RAILS_MASTER_KEY: af0346df39fb8a48df9ea4f2dc781797
+      BUNDLE_IGNORE_FUNDING_REQUESTS: "true"
+    networks:
+      default:
+        aliases: [app.local]
+    # Mount the ./db to ensure the production instance can dump a structure.sql file.
+    volumes:
+      - "./db/:/rails/db/:rw"
+
+  postgres:
+    build:
+      context: postgres/
+    environment:
+      PGDATA: /data/pgdata
+      POSTGRES_USER: test
+      POSTGRES_PASSWORD: test
+      BACKUP_FILE: none
+    healthcheck:
+      test: ["CMD", "pg_isready"]
+    ports: ["5432:5432"]
+    #volumes:
+    #  - "postgres:/data"
+    networks:
+      default:
+        aliases: [postgres.local]
+
+#volumes:
+  # Enable persistence for postgres
+  #postgres: {}
