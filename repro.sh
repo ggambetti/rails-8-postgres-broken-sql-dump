@@ -3,7 +3,7 @@
 # Build Rails & Postgres images, get them running.
 docker compose up --detach
 
-sleep 2
+sleep 3
 
 [ ! -f "db/structure.sql" ] && echo "db/structure.sql file should exist." && exit 1
 
